@@ -1,38 +1,66 @@
 Notification.requestPermission();
 
-const newTaskInput = document.getElementById('new-task');
+const newTaskInput = document.getElementById('new-task-input');
 const taskForm = document.getElementById('task-form');
 const taskList = document.getElementById('task-list');
+const taskCountLabel = document.getElementById('task-count');
+
 const completedFilterButton = document.getElementById('filter-completed');
 const allFilterButton = document.getElementById('filter-all');
 const pendingFilterButton = document.getElementById('filter-pending');
-const taskCountLabel = document.getElementById('task-count');
+
+const stopwatchFilterButton = document.getElementById('filter-stopwatch');
+const timerFilterButton = document.getElementById('filter-timer');
+const stopwatch = document.getElementById('stopwatch')
+const timer = document.getElementById('timer')
+
 const stopwatchDisplay = document.getElementById('stopwatch-display');
 const startStopwatchButton = document.getElementById('start-stopwatch');
-const pauseStopwatchButton = document.getElementById('pause-stopwatch');
 const resetStopwatchButton = document.getElementById('reset-stopwatch');
-const startTimerButton = document.getElementById('start-timer');
-const pauseTimerButton = document.getElementById('pause-timer');
-const resetTimerButton = document.getElementById('reset-timer');
-const timerMinutesInput = document.getElementById('timer-minutes');
+
 const timerDisplay = document.getElementById('timer-display');
+const timerMinutesInput = document.getElementById('timer-minutes');
+const startTimerButton = document.getElementById('start-timer');
+const resetTimerButton = document.getElementById('reset-timer');
+const timerInputContainer = document.getElementById('timer-input-container')
 
-let activeFilter = 'all';
-allFilterButton.classList.add('active-filter');
+const timerForm = document.getElementById('timer-form');
+const stopwatchForm = document.getElementById('stopwatch-form')
+
+const timerPlayIcon = document.getElementById('timer-play-icon');
+const timerPauseIcon = document.getElementById('timer-pause-icon');
+
+const stopwatchPlayIcon = document.getElementById('stopwatch-play-icon');
+const stopwatchPauseIcon = document.getElementById('stopwatch-pause-icon');
+
+// Filters
+
+let activeFilter = 'pending';
+pendingFilterButton.classList.add('active-filter');
+
+// Restore save tasks
+
 let tasks = JSON.parse(localStorage.getItem('guardadas')) || [];
-
-// Recuperar tareas guardadas
-
 tasks.forEach(function(task) {
     renderTask(task);
 })
 
-// Funciones
+// Tasks
 
 function renderTask(task) {
+    const taskCheckBox = document.createElement('input')
+    taskCheckBox.type = 'checkbox'
+
     const taskElement = document.createElement('p')
     taskList.appendChild(taskElement)
-    taskElement.textContent = task.texto;
+
+    const taskText = document.createElement('span')
+    taskText.textContent = task.texto;
+
+    taskElement.appendChild(taskText)
+
+    taskCheckBox.checked = task.completada
+    taskElement.prepend(taskCheckBox);
 
     if (task.completada) {
         taskElement.classList.add('completed');
@@ -74,6 +102,7 @@ function renderTask(task) {
     taskElement.addEventListener('click', function() {
         taskElement.classList.toggle('completed');
         task.completada = !task.completada;
+        taskCheckBox.checked = task.completada;
         localStorage.setItem('guardadas', JSON.stringify(tasks));
         updateTaskCount();
         applyTaskFilter();
@@ -88,7 +117,6 @@ function addTask(event) {
     if(newTaskInput.value.trim() === '') {
         return;
     }
-
 
     const newTask = {
     texto: newTaskInput.value.trim(),
@@ -143,7 +171,7 @@ function updateTaskCount () {
 }
 } 
 
-// EventListeners
+// Task EventListeners
 
 taskForm.addEventListener('submit', addTask);
 
@@ -171,32 +199,59 @@ pendingFilterButton.addEventListener('click', function() {
     applyTaskFilter();
 })
 
-startStopwatchButton.addEventListener('click', startStopwatch);
-pauseStopwatchButton.addEventListener('click', pauseStopwatch);
-resetStopwatchButton.addEventListener('click', resetStopwatch);
-startTimerButton.addEventListener('click', startTimer);
-pauseTimerButton.addEventListener('click', pauseTimer);
-resetTimerButton.addEventListener('click', resetTimer);
-
 //  Actualizaciones
     applyTaskFilter();
     updateTaskCount();
+
+
+// Filtros cronotimer
+
+timer.style.display = 'none'
+stopwatchFilterButton.classList.add('active-filter')
+
+stopwatchFilterButton.addEventListener('click', function () {
+    timer.style.display = 'none'
+    stopwatch.style.display = 'flex'
+    stopwatchFilterButton.classList.add('active-filter')
+    timerFilterButton.classList.remove('active-filter')
+
+})
+
+timerFilterButton.addEventListener('click', function() {
+    timer.style.display = 'flex'
+    stopwatch.style.display = 'none' 
+    stopwatchFilterButton.classList.remove('active-filter')
+    timerFilterButton.classList.add('active-filter')
+})
 
 // Cronometro
 
 let elapsedSeconds = 0
 let stopwatchIntervalId = null;
- 
-function startStopwatch() {
-    if(stopwatchIntervalId !== null) {
-        return;
+stopwatchPauseIcon.style.display = 'none';
+resetStopwatchButton.style.visibility = 'hidden';
+
+stopwatchForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    if (stopwatchIntervalId === null) {
+        startStopwatch();
+            stopwatchPlayIcon.style.display = 'none'
+            stopwatchPauseIcon.style.display = 'flex'
+            resetStopwatchButton.style.visibility = 'visible';
+    } else {
+        pauseStopwatch();
+        stopwatchPlayIcon.style.display = 'flex'
+        stopwatchPauseIcon.style.display = 'none'
+        resetStopwatchButton.style.visibility = 'hidden';
     }
+});
+
+resetStopwatchButton.addEventListener('click', resetStopwatch);
+
+function startStopwatch() {
     stopwatchIntervalId = setInterval(function () {
     elapsedSeconds++;
-    const elapsedMinutes = Math.floor(elapsedSeconds / 60);
-    const secondsInMinute = elapsedSeconds % 60;
-    const formattedSeconds = String(secondsInMinute).padStart(2, '0');
-    stopwatchDisplay.textContent = `${elapsedMinutes}:${formattedSeconds}`;
+    stopwatchDisplay.textContent = formatTime(elapsedSeconds);
 }, 1000)}
 
 function pauseStopwatch() {
@@ -209,37 +264,83 @@ function resetStopwatch() {
     stopwatchIntervalId = null;
     stopwatchDisplay.textContent = '0:00'
     elapsedSeconds = 0;   
+    stopwatchPlayIcon.style.display = 'flex'
+    stopwatchPauseIcon.style.display = 'none'
 }
 
 // Temporizador
 
+const timerProgress = document.getElementById('timer-progress');
+let remainingSeconds = 0;
 let timerIntervalId = null;
+timerPauseIcon.style.display = 'none'
+resetTimerButton.style.visibility = 'hidden'
+timerDisplay.style.display = 'none'
+timerProgress.style.display = 'none';
 
-function startTimer() {
-    if (timerIntervalId !== null) {
+timerForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    if (timerIntervalId === null) {
+        startTimer();
+
+        if (timerIntervalId !== null){
+            timerPlayIcon.style.display = 'none'
+            timerPauseIcon.style.display = 'flex'
+            resetTimerButton.style.visibility = 'visible'
+            timerInputContainer.style.display = 'none'
+            timerDisplay.style.display = 'flex'
+        }
+
+    } else {
+        pauseTimer();
+        timerPlayIcon.style.display = 'flex'
+        timerPauseIcon.style.display = 'none'
+    }
+});
+
+resetTimerButton.addEventListener('click', resetTimer);
+
+function startTimer(event) {
+
+    if (remainingSeconds === 0) {
+        const minutes = Number(timerMinutesInput.value);
+
+        if (!Number.isInteger(minutes) || minutes <= 0) {
         return;
     }
-    let remainingSeconds = Number(timerMinutesInput.value) * 60
+    remainingSeconds = minutes * 60;
+    timerProgress.style.display = 'flex';
+    timerProgress.max = remainingSeconds;
+    timerProgress.value = 0;
+    timerMinutesInput.value = '';
+    }
+
     timerDisplay.textContent = formatTime(remainingSeconds)
     timerIntervalId = setInterval(function () {
 
-        remainingSeconds--; 
+        remainingSeconds--;
+        timerProgress.value = timerProgress.max - remainingSeconds; 
         timerDisplay.textContent = formatTime(remainingSeconds);
 
         if(remainingSeconds === 0) {
             clearInterval(timerIntervalId);
+            timerPlayIcon.style.display = 'flex';
+            timerPauseIcon.style.display = 'none';
+            timerDisplay.style.display = 'none'
+            timerInputContainer.style.display = 'flex'
+            resetTimerButton.style.visibility = 'hidden'
+            timerProgress.style.display = 'none';
             timerIntervalId = null;
             new Notification ('Temporizador', {
-                body: 'Tu tiempo se ha acabado, pescado'
-            })
+                body: 'Tiempo terminado'
+            });
+
         }
-        formattedSeconds = String(remainingSeconds).padStart(2, '0')
-        
-        
     }, 1000)  
 }
 
-function pauseTimer() {
+function pauseTimer(event) {
     clearInterval(timerIntervalId);
     timerIntervalId = null;
 }
@@ -248,6 +349,14 @@ function resetTimer() {
     clearInterval(timerIntervalId);
     timerDisplay.textContent = '0:00'
     timerIntervalId = null
+    remainingSeconds = 0;
+    timerProgress.value = 0;
+    timerPlayIcon.style.display = 'flex';
+    timerPauseIcon.style.display = 'none';
+    timerDisplay.style.display = 'none'
+    timerInputContainer.style.display = 'flex'
+    resetTimerButton.style.visibility = 'hidden'
+    timerProgress.style.display = 'none';
 }
 
 // Formato

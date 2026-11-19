@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>TaskFlow</h1>
+    <h1>Task<span class="gradient">Flow</span></h1>
 
     <main id="app">
 
@@ -19,68 +19,57 @@
         <form id="task-form">
             <input
                 type="text"
-                id="new-task"
+                id="new-task-input"
                 placeholder="Escribe una nueva tarea..."
                 spellcheck="false"
                 autocomplete="off"
             >
             <button id="add-task" type="submit" aria-label="Agregar tarea">+</button>
         </form>
-
-        <div id="task-filters">
-            <button id="filter-all" type="button">Todas</button>
-            <button id="filter-pending" type="button">Pendientes</button>
-            <button id="filter-completed" type="button">Hechas</button>
+        <div id="stopwatch-and-timer">
+        <div id="stopwatch-and-timer-filters">
+            <button id="filter-stopwatch">Cronometro</button>
+            <button id="filter-timer">Temporizador</button>
         </div>
-
-        <div id="task-list"></div>
-
         <!-- CRONÓMETRO -->
         <div id="stopwatch">
-            <h3>Cronometro</h3>
             <!-- TIEMPO -->
             <div class="time-display">
                 <span id="stopwatch-display">0:00</span>
             </div>
+            <form id="stopwatch-form">
             <div id="stopwatch-controls">
             <!-- INICIAR -->
             <button
                 id="start-stopwatch"
                 class="stopwatch-button"
-                type="button"
+                class="start"
+                type="submit"
                 aria-label="Iniciar cronómetro"
                 title="Iniciar"
             >
                 <svg xmlns="http://www.w3.org/2000/svg"
                      width="18" height="18"
                      viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
+                     fill="currentColor"
+                     stroke="none"
                      stroke-width="2"
                      stroke-linecap="round"
                      stroke-linejoin="round"
-                     aria-hidden="true">
+                     aria-hidden="true"
+                     id="stopwatch-play-icon">
                     <path d="M6 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1.5.86l14-8a1 1 0 0 0 0-1.72z"/>
                 </svg>
-            </button>
-
-            <!-- PAUSAR -->
-            <button
-                id="pause-stopwatch"
-                class="stopwatch-button"
-                type="button"
-                aria-label="Pausar cronómetro"
-                title="Pausar"
-            >
                 <svg xmlns="http://www.w3.org/2000/svg"
                      width="18" height="18"
                      viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
+                     fill="currentColor"
+                     stroke="none"
                      stroke-width="2"
                      stroke-linecap="round"
                      stroke-linejoin="round"
-                     aria-hidden="true">
+                     aria-hidden="true"
+                     id="stopwatch-pause-icon">
                     <rect x="14" y="4" width="4" height="16" rx="1"/>
                     <rect x="6" y="4" width="4" height="16" rx="1"/>
                 </svg>
@@ -102,60 +91,58 @@
                      stroke-width="2"
                      stroke-linecap="round"
                      stroke-linejoin="round"
-                     aria-hidden="true">
+                     aria-hidden="true"
+                     id="stopwatch-reset-icon">
                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
                     <path d="M3 3v5h5"/>
                 </svg>
             </button>
             </div>
-
+            </form>
         </div>
         <!-- TEMPORIZADOR -->
         <div id="timer">
-            <h3>Temporizador</h3>
             <!-- TIEMPO -->
             <div class="time-display">
                 <span id="timer-display">0:00</span>
+            </div>
+            <form id="timer-form">
+            <div id="timer-input-container">
+                <input type="number" id="timer-minutes">
+                <p>Minutos</p>
             </div>
             <div id="timer-controls">
             <!-- INICIAR -->
             <button
                 id="start-timer"
                 class="timer-button"
-                type="button"
+                class="start"
+                type="submit"
                 aria-label="Iniciar temporizador"
                 title="Iniciar"
             >
                 <svg xmlns="http://www.w3.org/2000/svg"
                      width="18" height="18"
                      viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
+                     fill="currentColor"
+                     stroke="none"
                      stroke-width="2"
                      stroke-linecap="round"
                      stroke-linejoin="round"
-                     aria-hidden="true">
+                     aria-hidden="true"
+                     id="timer-play-icon">
                     <path d="M6 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1.5.86l14-8a1 1 0 0 0 0-1.72z"/>
                 </svg>
-            </button>
-
-            <!-- PAUSAR -->
-            <button
-                id="pause-timer"
-                class="timer-pause-control"
-                type="button"
-                aria-label="Pausar temporizador"
-                title="Pausar"
-                >
                 <svg xmlns="http://www.w3.org/2000/svg"
                      width="18" height="18"
                      viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
+                     fill="currentColor"
+                     stroke="none"
                      stroke-width="2"
                      stroke-linecap="round"
                      stroke-linejoin="round"
-                     aria-hidden="true">
+                     aria-hidden="true"
+                     id="timer-pause-icon">
                     <rect x="14" y="4" width="4" height="16" rx="1"/>
                     <rect x="6" y="4" width="4" height="16" rx="1"/>
                 </svg>
@@ -183,11 +170,21 @@
                 </svg>
             </button>
             </div>
-            <div id="timer-input-container">
-                <input type="number" id="timer-minutes" placeholder="Minutos">
-            </div>
+            </form>
+            <progress id="timer-progress" max="1" value="0" aria-label="Progreso del temporizador"></progress>
         </div>
+        </div>
+
+        <div id="task-filters">
+            <button id="filter-pending" type="button">Pendientes</button>
+            <button id="filter-completed" type="button">Hechas</button>
+            <button id="filter-all" type="button">Todas</button>
+        </div>
+
+        <div id="task-list"></div>
     </main>
+
+
     <script src="script.js"></script>
 </body>
 </html>
