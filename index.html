@@ -1,190 +1,219 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TaskFlow</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <h1>Task<span class="gradient">Flow</span></h1>
 
     <main id="app">
+      <div id="task-header">
+        <h2>Mis tareas</h2>
+        <p id="task-count">No tienes tareas pendientes</p>
+      </div>
 
-        <div id="task-header">
-            <h2>Mis tareas</h2>
-            <p id="task-count">No tienes tareas pendientes</p>
-        </div>
-
-        <form id="task-form">
-            <input
-                type="text"
-                id="new-task-input"
-                placeholder="Escribe una nueva tarea..."
-                spellcheck="false"
-                autocomplete="off"
-            >
-            <button id="add-task" type="submit" aria-label="Agregar tarea">+</button>
-        </form>
-        <div id="stopwatch-and-timer">
+      <form id="task-form">
+        <input
+          type="text"
+          id="new-task-input"
+          placeholder="Escribe una nueva tarea..."
+          spellcheck="false"
+          autocomplete="off"
+        />
+        <button id="add-task" type="submit" aria-label="Agregar tarea">
+          +
+        </button>
+      </form>
+      <div id="stopwatch-and-timer">
         <div id="stopwatch-and-timer-filters">
-            <button id="filter-stopwatch">Cronometro</button>
-            <button id="filter-timer">Temporizador</button>
+          <button id="filter-stopwatch" class="active-filter">
+            Cronómetro
+          </button>
+          <button id="filter-timer">Temporizador</button>
         </div>
-        <!-- CRONÓMETRO -->
+        <!-- STOPWATCH -->
         <div id="stopwatch">
-            <!-- TIEMPO -->
-            <div class="time-display">
-                <span id="stopwatch-display">0:00</span>
-            </div>
-            <form id="stopwatch-form">
+          <!-- TIME -->
+          <div class="time-display">
+            <span id="stopwatch-display">0:00</span>
+          </div>
+          <form id="stopwatch-form">
             <div id="stopwatch-controls">
-            <!-- INICIAR -->
-            <button
+              <!-- START-->
+              <button
                 id="start-stopwatch"
-                class="stopwatch-button"
-                class="start"
+                class="stopwatch-button start"
                 type="submit"
                 aria-label="Iniciar cronómetro"
                 title="Iniciar"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="18" height="18"
-                     viewBox="0 0 24 24"
-                     fill="currentColor"
-                     stroke="none"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true"
-                     id="stopwatch-play-icon">
-                    <path d="M6 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1.5.86l14-8a1 1 0 0 0 0-1.72z"/>
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  id="stopwatch-play-icon"
+                >
+                  <path
+                    d="M6 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1.5.86l14-8a1 1 0 0 0 0-1.72z"
+                  />
                 </svg>
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="18" height="18"
-                     viewBox="0 0 24 24"
-                     fill="currentColor"
-                     stroke="none"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true"
-                     id="stopwatch-pause-icon">
-                    <rect x="14" y="4" width="4" height="16" rx="1"/>
-                    <rect x="6" y="4" width="4" height="16" rx="1"/>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  id="stopwatch-pause-icon"
+                >
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
                 </svg>
-            </button>
+              </button>
 
-            <!-- REINICIAR -->
-            <button
+              <!-- REINICIAR -->
+              <button
                 id="reset-stopwatch"
                 class="stopwatch-button"
                 type="button"
                 aria-label="Reiniciar cronómetro"
                 title="Reiniciar"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="18" height="18"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true"
-                     id="stopwatch-reset-icon">
-                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                    <path d="M3 3v5h5"/>
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  id="stopwatch-reset-icon"
+                >
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
                 </svg>
-            </button>
+              </button>
             </div>
-            </form>
+          </form>
         </div>
-        <!-- TEMPORIZADOR -->
+        <!-- TIMER -->
         <div id="timer">
-            <!-- TIEMPO -->
-            <div class="time-display">
-                <span id="timer-display">0:00</span>
-            </div>
-            <form id="timer-form">
+          <!-- TIME -->
+          <div class="time-display">
+            <span id="timer-display">0:00</span>
+          </div>
+          <form id="timer-form">
             <div id="timer-input-container">
-                <input type="number" id="timer-minutes">
-                <p>Minutos</p>
+              <input type="number" id="timer-minutes" />
+              <p>Minutos</p>
             </div>
             <div id="timer-controls">
-            <!-- INICIAR -->
-            <button
+              <!-- START -->
+              <button
                 id="start-timer"
-                class="timer-button"
-                class="start"
+                class="timer-button start"
                 type="submit"
                 aria-label="Iniciar temporizador"
                 title="Iniciar"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="18" height="18"
-                     viewBox="0 0 24 24"
-                     fill="currentColor"
-                     stroke="none"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true"
-                     id="timer-play-icon">
-                    <path d="M6 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1.5.86l14-8a1 1 0 0 0 0-1.72z"/>
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  id="timer-play-icon"
+                >
+                  <path
+                    d="M6 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1.5.86l14-8a1 1 0 0 0 0-1.72z"
+                  />
                 </svg>
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="18" height="18"
-                     viewBox="0 0 24 24"
-                     fill="currentColor"
-                     stroke="none"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true"
-                     id="timer-pause-icon">
-                    <rect x="14" y="4" width="4" height="16" rx="1"/>
-                    <rect x="6" y="4" width="4" height="16" rx="1"/>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  id="timer-pause-icon"
+                >
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
                 </svg>
-            </button>
+              </button>
 
-            <!-- REINICIAR -->
-            <button
+              <!-- RESTART -->
+              <button
                 id="reset-timer"
                 class="timer-button"
                 type="button"
                 aria-label="Reiniciar temporizador"
                 title="Reiniciar"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
                 >
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                     width="18" height="18"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                    <path d="M3 3v5h5"/>
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
                 </svg>
-            </button>
+              </button>
             </div>
-            </form>
-            <progress id="timer-progress" max="1" value="0" aria-label="Progreso del temporizador"></progress>
+          </form>
+          <progress
+            id="timer-progress"
+            max="1"
+            value="0"
+            aria-label="Progreso del temporizador"
+          ></progress>
         </div>
-        </div>
+      </div>
 
-        <div id="task-filters">
-            <button id="filter-pending" type="button">Pendientes</button>
-            <button id="filter-completed" type="button">Hechas</button>
-            <button id="filter-all" type="button">Todas</button>
-        </div>
+      <div id="task-filters">
+        <button id="filter-pending" type="button" class="active-filter">
+          Pendientes
+        </button>
+        <button id="filter-completed" type="button">Hechas</button>
+        <button id="filter-all" type="button">Todas</button>
+      </div>
 
-        <div id="task-list"></div>
+      <div id="task-list"></div>
     </main>
 
-
-    <script src="script.js"></script>
-</body>
+    <script type="module" src="script.js"></script>
+  </body>
 </html>
