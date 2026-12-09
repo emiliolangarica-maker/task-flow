@@ -6,8 +6,9 @@ export function saveTasks(tasks) {
 
 export function loadTasks() {
   try {
-    return JSON.parse(localStorage.getItem("savedTasks")) || [];
-  } catch (error) {
+    const savedTasks = JSON.parse(localStorage.getItem("savedTasks"));
+    return Array.isArray(savedTasks) ? savedTasks : [];
+  } catch {
     console.log("Ocurrió un error al cargar tus tareas.");
     return [];
   }

@@ -13,7 +13,7 @@ it("formatTime convierte 60 segundos en 1:00", () => {
   expect(formatTime(60)).toBe("1:00");
 });
 
-it("formaTime convierte 61 segundos en 1:01", () => {
+it("formatTime convierte 61 segundos en 1:01", () => {
   expect(formatTime(61)).toBe("1:01");
 });
 
