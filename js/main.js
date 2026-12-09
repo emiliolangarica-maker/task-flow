@@ -63,7 +63,6 @@ stopwatchForm.addEventListener("submit", function (event) {
     pauseStopwatch();
     stopwatchPlayIcon.style.display = "flex";
     stopwatchPauseIcon.style.display = "none";
-    resetStopwatchButton.style.visibility = "hidden";
   }
 });
 
