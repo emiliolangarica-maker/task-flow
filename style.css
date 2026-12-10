@@ -1,405 +1,409 @@
-/* 1. ESTILOS GENERALES */
+/* ========================================
+   DESIGN TOKENS
+======================================== */
+
+:root {
+  --color-text-primary: aliceblue;
+  --color-text-muted: rgb(158, 158, 158);
+  --color-button-bg: rgb(26, 26, 26);
+  --color-background-primary: rgb(3, 3, 3);
+
+  --color-border-default: rgb(91, 91, 91);
+  --color-outline-focus: rgb(109, 109, 109);
+  --color-text-subtle: rgb(109, 109, 109);
+
+  --color-accent-blue: #6ca8f3;
+  --color-accent-purple: #5937cb;
+  --color-accent-magenta: #b021e1;
+
+  --gradient-primary: linear-gradient(
+    to right,
+    var(--color-accent-blue),
+    var(--color-accent-purple),
+    var(--color-accent-magenta)
+  );
+  --gradient-button-primary: linear-gradient(
+    45deg,
+    #6ca8f3 0%,
+    #b9cde3 20%,
+    #6ca8f3 30%,
+    #5937cb 70%,
+    #b021e1 100%
+  );
+  --gradient-filter-active: linear-gradient(
+    to right,
+    #5c8fcf 0%,
+    #4a2da9 40%,
+    #961fbe 100%
+  );
+}
+
+/* ========================================
+   RESET & BASE
+======================================== */
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    display: flex;
-    align-items: stretch;
-    flex-direction: column;
-    margin:0 50px;
-    min-height: 100vh;
-    background-color: rgb(0, 0, 0);
-    font-family: Arial, sans-serif;
-    color: aliceblue;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  margin: 0 50px;
+  min-height: 100vh;
+  background-color: var(--color-background-primary);
+  font-family: Arial, sans-serif;
+  color: var(--color-text-primary);
 }
 
-h1, h2, p {
-    margin: 0px;
-    margin-bottom: 0px;
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
 
 h1 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 30px;
-    margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+  margin-bottom: 20px;
 }
 
-button {
-    border-radius: 999px;
-    background-color: rgb(26, 26, 26);
-    color:white;
-    border: none;
-    padding: 4px 10px;
-    cursor: pointer;
-    font-weight: 550;
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px var(--color-accent-purple));
 }
 
-h3 {
-    margin-bottom: 0px;
-}
-
-.gradient {
-    background: linear-gradient(to right, #6ca8f3, #5937cb, #b021e1);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 8px #5937cb);  
-}
-
-/* CONTENEDOR PRINCIPAL */
+/* ========================================
+   LAYOUT
+======================================== */
 
 #app {
-    width: 100%;
-    max-width: 750px;
-    margin: 0 auto;
-    padding: 0 6px;
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 0 6px;
 }
+/* ========================================
+   SHARED COMPONENTS
+======================================== */
 
-/* Encabezado tareas */
-
-#task-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-}
-
-#task-count {
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: small;
-    font-weight: 400;
-    color: rgb(158, 158, 158);
-}
-
-/* FORMULARIO */
-
-#task-form {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
+button {
+  border-radius: 999px;
+  background-color: var(--color-button-bg);
+  color: var(--color-text-primary);
+  border: none;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-weight: 550;
 }
 
 input {
-    color: white;
-    background-color: black;
-    border-color: gray;
-    padding: 8px 10px;
-    border-radius: 999px;   
-    width: 400px; 
-    border: 1px solid rgb(91, 91, 91);
-    flex: 1;
-    min-width: 0;
+  background-color: var(--color-background-primary);
+  padding: 8px 10px;
+  border-radius: 999px;
+  width: 400px;
+  border: 1px solid var(--color-border-default);
+  flex: 1;
+  min-width: 0;
+}
+
+input[type="text"],
+input[type="number"] {
+  color: var(--color-text-primary);
 }
 
 input:focus {
-    outline: 1px solid rgb(109, 109, 109);
+  outline: 1px solid var(--color-outline-focus);
 }
 
-#add-task {
-    padding: 8px 10px;
-    transition: background-color 0.3s;
-    flex-shrink: 0;
+input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  padding: 0px;
+  display: grid;
+  place-items: center;
+  justify-content: center;
+  align-items: center;
 }
 
-#add-task:hover {
-    background-color: rgb(60, 60, 60);
+input[type="checkbox"]:checked {
+  background: linear-gradient(80deg, #6ca8f3 0%, #b021e1 85%, #5937cb 100%);
+  border: none;
 }
 
-/* FILTROS */
-
-#task-filters {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-    margin-bottom: 20px;
-}
-
-#task-filters button {
-    transition: background-color 0.3s;
-}   
-
-#task-filters button:hover {
-    background-color: rgb(35, 35, 35);
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: var(--color-text-primary);
+  font-size: 12px;
+  line-height: 1;
+  transform: translateY(0.5px);
 }
 
 button.active-filter {
-    background: linear-gradient(to right, #5c8fcf 0%, #4a2da9 40%, #961fbe 100%);
+  background: var(--gradient-filter-active);
 }
 
-/* TAREAS */
+/* ========================================
+   TASK HEADER
+======================================== */
+
+#task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+#task-count {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: small;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   FORM
+======================================== */
+
+#task-form {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
 
 #add-task {
-    background: linear-gradient(45deg,#6ca8f3 0%, #b9cde3 20%, #6ca8f3 30%, #5937cb 70%, #b021e1 100%);
+  padding: 8px 10px;
+  transition: background-color 0.3s;
+  flex-shrink: 0;
+  background: var(--gradient-button-primary);
 }
 
+/* ========================================
+   FILTERS
+======================================== */
+
+#task-filters {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+#task-filters button {
+  transition: background-color 0.3s;
+}
+
+#task-filters button:hover {
+  background-color: rgb(35, 35, 35);
+}
+
+/* ========================================
+   TASKS
+======================================== */
+
 #task-list {
-    padding: 10px 5px;
-    border-radius: 10px;
-    background: linear-gradient(to right, black, rgb(26, 26, 26)) ;
-    box-shadow: 0 0 20px rgb(65, 65, 65);
+  padding: 10px 5px;
+  border-radius: 10px;
+  background: linear-gradient(to right, black, rgb(26, 26, 26));
+  box-shadow: 0 0 20px rgb(65, 65, 65);
 }
 
 #task-list p {
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
-    border-radius: 4px;
-    align-items: center;
-    padding: 3px 14px;
-    margin: 5px 0px;
-    border-bottom: 1px solid rgb(44, 44, 44);
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  border-radius: 4px;
+  align-items: center;
+  padding: 3px 14px;
+  margin: 5px 0px;
+  border-bottom: 1px solid rgb(44, 44, 44);
 }
 
 #task-list p.completed span {
-    text-decoration: line-through;
-    color: rgb(108, 108, 108);
+  text-decoration: line-through;
+  color: var(--color-text-subtle);
 }
 
 .delete-task {
-    color: rgb(101, 101, 101);
-    background-color: transparent;
+  color: var(--color-text-subtle);
+  background-color: transparent;
 }
 
-input[type='checkbox'] {
-    appearance: none;
-    flex: none;
-    margin: 0;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    padding: 0px;
-    display: grid;
-    place-items: center;
-    justify-content: center;
-    align-items: center;
-}
-
-input[type='checkbox']:checked {
-    background: linear-gradient(80deg,#6ca8f3 0%, #b021e1 85%, #5937cb 100%);
-    border: none;
-}
-
-input[type='checkbox']:checked::after {
-    content: '✓';
-    color: white;
-    font-size: 12px;
-    line-height: 1;
-    transform: translateY(0.5px);
-}
-
-/* Ambos */
+/* ========================================
+   SHARED TIME CONTROLS
+======================================== */
 
 .time-display {
-    display: flex;
-    flex-direction: row;
-    margin: 9px;
+  display: flex;
+  flex-direction: row;
+  margin: 9px;
 }
 
 #stopwatch-and-timer {
-    margin: 20px 0px;
-    border-radius: 40px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    justify-content: center;
-    align-items: center;
-    width: 280px;
-    background: linear-gradient(to right, black, rgb(38, 38, 38));
-    box-shadow: 0 0 25px #353535
+  margin: 20px 0px;
+  border-radius: 40px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  width: 280px;
+  background: linear-gradient(to right, black, rgb(38, 38, 38));
+  box-shadow: 0 0 25px #353535;
 }
 
-/* CRONOMETRO */
+#start-timer,
+#start-stopwatch {
+  border-radius: 50%;
+  border: none;
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  place-items: center;
+  justify-content: center;
+  background: var(--gradient-button-primary);
+  box-shadow: 0px 0px 3px #6ca8f3;
+}
 
+.stopwatch-button svg,
+.timer-button svg {
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#reset-stopwatch,
+#reset-timer {
+  background: none;
+  visibility: hidden;
+}
+
+/* ========================================
+   STOPWATCH
+======================================== */
 
 #stopwatch {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: row;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
 }
 
 #stopwatch-controls {
-    display:flex;
-    flex-direction: row;
-    gap: 5px;
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
 }
 
-#start-stopwatch {
-    border-radius: 50%;
-    border: none;
-    width: 30px;
-    height: 30px;
-    padding: 3px;
-    place-items: center;
-    justify-content: center;
-    background: linear-gradient(45deg,#6ca8f3 0%, #b9cde3 20%, #6ca8f3 30%, #5937cb 70%, #b021e1 100%);
-    box-shadow: 0px 0px 3px #6ca8f3;
-}
-
-.stopwatch-button svg {
-    width: 15px;
-    height: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.stopwatch-button:hover {
-    background-color: rgb(36, 36, 36);
-}
-
-#reset-stopwatch {
-    background: none;
-}
-
-.stopwatch-controls {
-    display: flex;
-}
-
-#stopwatch-pause-icon {
-    display: none;
-}
-
-#reset-stopwatch {
-    visibility: hidden;
-}
-
-/* TIMER */
+/* ========================================
+   TIMER
+======================================== */
 
 #timer {
-    display: none;
-    justify-content: center;
-    flex-direction: row;
-    align-items: center;
+  display: none;
+  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
 }
 
 #timer-minutes {
-    display:flex;
-    width: 50px;
-    text-align: center;
-    font-size: 9px;
-    border-radius: 8px;
+  display: flex;
+  width: 50px;
+  text-align: center;
+  font-size: 9px;
+  border-radius: 8px;
 }
 
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .timer-button {
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    padding: 3px;
-    justify-content: center;
-    place-items: center;
-}
-
-#reset-timer {
-    background: none;
-}
-
-.timer-button svg {
-    width: 10px;
-    height: 10px;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  justify-content: center;
+  place-items: center;
 }
 
 #timer-input-container {
-    margin: 9px;
-    margin-top: 0px;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    font-size: small;
-    color:rgb(132, 132, 132)
+  margin: 9px;
+  margin-top: 0px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: small;
+  color: var(--color-text-muted);
 }
 
 #timer-controls {
-    display: flex;
-    justify-content: center;
-    gap: 5px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
 }
 
 #timer-form {
-    display: flex;
-    flex-direction: row;
+  display: flex;
+  flex-direction: row;
 }
 
-#start-timer {
-    border-radius: 50%;
-    border: none;
-    width: 30px;
-    height: 30px;
-    padding: 3px;
-    place-items: center;
-    justify-content: center;
-    background: linear-gradient(45deg,#6ca8f3 0%, #b9cde3 20%, #6ca8f3 30%, #5937cb 70%, #b021e1 100%);
-    box-shadow: 0px 0px 3px #6ca8f3;
-}
-
-.timer-button svg {
-    width: 15px;
-    height: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.timer-button:hover {
-    background-color: rgb(36, 36, 36);
-}
-
-#reset-timer {
-    background: none;
-}
-
-/* Progreso del temporizador */
-#timer {
-    flex-wrap: wrap;
-    width: 100%;
-}
+/* ========================================
+   TIMER PROGRESS
+======================================== */
 
 #timer-progress {
-    appearance: none;
-    display: block;
-    flex: 0 0 100%;
-    width: 100%;
-    height: 5px;
-    margin-top: 12px;
-    border: none;
-    border-radius: 999px;
-    overflow: hidden;
-    background: #303036;
+  appearance: none;
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 5px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #303036;
 }
 
 #timer-progress::-webkit-progress-bar {
-    background: #303036;
-    border-radius: 999px;
+  background: #303036;
+  border-radius: 999px;
 }
 
 #timer-progress::-webkit-progress-value {
-    background: linear-gradient(to right, #6ca8f3, #5937cb, #b021e1);
-    border-radius: 999px;
+  background: var(--gradient-primary);
+  border-radius: 999px;
 }
 
 #timer-progress::-moz-progress-bar {
-    background: linear-gradient(to right, #6ca8f3, #5937cb, #b021e1);
-    border-radius: 999px;
+  background: var(--gradient-primary);
+  border-radius: 999px;
 }
 
-#timer-pause-icon, #timer-display, #timer-progress {
-    display: none;
-}
-
-#reset-timer {
-    visibility: hidden;
+#timer-pause-icon,
+#timer-display,
+#timer-progress,
+#stopwatch-pause-icon {
+  display: none;
 }
